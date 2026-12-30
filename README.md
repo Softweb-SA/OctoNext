@@ -35,18 +35,36 @@ Layers are counted from the comments of Cura, PrusaSlicer, SuperSlicer, OrcaSlic
 
 ## Install
 
-1. In OctoPrint open `Settings > Plugin Manager > Get More`.
-2. Install from the URL or the file of the latest release (`octonext-<version>-py3-none-any.whl`). The source archive that GitHub offers does not contain the built interface.
-3. Restart OctoPrint when asked. Never during a print.
-4. Click **OctoNext** in the top bar, or open `http://<printer>/?octonext=1`.
+You need OctoPrint 1.11 or newer and an administrator account. It takes about two minutes. Do not install while something prints.
 
-To open OctoNext with the plain printer address, tick `Start with OctoNext` in its power menu or in the classic settings.
+1. Open OctoPrint in the browser and click the wrench (**Settings**) at the top.
+2. Choose **Plugin Manager** on the left, then the button **Get More**.
+3. Paste this address into the field **... from URL** and click **Install**:
+
+   ```
+   https://github.com/Softweb-SA/OctoNext/releases/download/0.8.3/octonext-0.8.3-py3-none-any.whl
+   ```
+
+4. When it is done, click **Restart now** and wait until OctoPrint is back.
+5. Reload the page and click **OctoNext** in the top bar, or open `http://<printer>/?octonext=1`.
+
+Nothing else to configure. Camera, connection and users come from OctoPrint.
+
+**Without internet on the printer:** download the `.whl` file from the [latest release](https://github.com/Softweb-SA/OctoNext/releases/latest) and choose it under **... from an uploaded file** in the same window. Do not use "Source code (zip)", it does not contain the built interface.
+
+**Open OctoNext first:** tick `Start with OctoNext` in its power menu. The classic interface stays one click away.
+
+### Update
+
+OctoPrint looks for new versions by itself, about once a day, and shows a message in the classic interface with the button **Update now**. To look right away: **Settings > Software Update > Check for updates**.
+
+### Remove
+
+**Settings > Plugin Manager**, the bin next to OctoNext, then restart OctoPrint. Your files and printer settings are not touched.
 
 ### On a phone or tablet
 
 Open OctoNext, then `Share > Add to Home Screen` (iPhone, iPad) or `Menu > Add to Home screen` (Android). On Android a real app window needs OctoPrint behind HTTPS; with plain HTTP the icon opens the browser. There is no offline mode, because without the printer there is nothing to show.
-
-Nothing else to configure. Camera, connection and users come from OctoPrint.
 
 ## If something goes wrong
 

@@ -28,4 +28,9 @@ __version__ = "${version}"
 fs.writeFileSync(pluginVersionPyFile, pyBanner);
 fs.writeFileSync(pluginVersionJsonFile, `${JSON.stringify({ version }, null, 2)}\n`);
 
+// The install address in the README names the version twice.
+const readmeFile = path.join(root, 'README.md');
+const readme = fs.readFileSync(readmeFile, 'utf8');
+fs.writeFileSync(readmeFile, readme.replace(/download\/[\d.]+\/octonext-[\d.]+-py3/g, `download/${version}/octonext-${version}-py3`));
+
 console.log(`synced version ${version}`);
