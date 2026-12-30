@@ -29,7 +29,7 @@ const MATERIALS: Preset[] = [
       <ul>
         @for (p of presets(); track p.id) {
           <li>
-            <button type="button" class="btn full" [class.active]="p.id === selectedId()" [attr.aria-pressed]="p.id === selectedId()" (click)="selectedId.set(p.id === selectedId() ? null : p.id)">
+            <button type="button" class="btn full" [class.active]="p.id === selectedId()" [attr.aria-pressed]="p.id === selectedId()" [title]="i18n.t('tip.preset')" (click)="selectedId.set(p.id === selectedId() ? null : p.id)">
               <span class="name">{{ p.name }}</span>
               <span class="dim">{{ p.tool }}° / {{ p.bed }}°</span>
             </button>

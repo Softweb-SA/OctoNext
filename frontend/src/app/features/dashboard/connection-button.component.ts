@@ -12,7 +12,7 @@ import { ModalService } from '../../shared/ui/modal.service';
   selector: 'app-connection-button',
   template: `
     @if (auth.can('CONNECTION')) {
-    <button type="button" class="btn" [class.primary]="!connected()" (click)="toggle()" [disabled]="busy() || guard.jobInProgress()">
+    <button type="button" class="btn" [class.primary]="!connected()" [title]="i18n.t(connected() ? 'tip.disconnect' : 'tip.connect')" (click)="toggle()" [disabled]="busy() || guard.jobInProgress()">
       <span class="material-symbols-rounded" aria-hidden="true">{{ connected() ? 'link_off' : 'link' }}</span>
       {{ i18n.t(connected() ? 'connection.disconnect' : 'connection.connect') }}
     </button>

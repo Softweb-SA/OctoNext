@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.4
+
+- Updates explained in About and in the README. OctoPrint finds new versions by itself about once a day, and "Update now" installs them. To look right away: Settings > Software Update > Check for updates.
+- More buttons explain themselves in a tooltip: print, pause, cancel, upload, preheat, extruder, motors, connection.
+
 ## 0.8.3
 
 - First public release.

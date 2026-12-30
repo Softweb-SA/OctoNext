@@ -37,7 +37,7 @@ import { formatBytes, formatShort } from '../../core/utils/format';
             <button type="button" class="iconbtn" (click)="selected.emit()" [disabled]="busy() || locked() || !auth.can('FILES_SELECT')" [title]="i18n.t('files.select')" [attr.aria-label]="i18n.t('files.select') + ': ' + r.name">
               <span class="material-symbols-rounded">playlist_add</span>
             </button>
-            <button type="button" class="btn primary" (click)="printed.emit()" [disabled]="busy() || locked() || !auth.can('PRINT')">
+            <button type="button" class="btn primary" [title]="i18n.t('tip.print')" (click)="printed.emit()" [disabled]="busy() || locked() || !auth.can('PRINT')">
               <span class="material-symbols-rounded" aria-hidden="true">play_arrow</span>{{ i18n.t('job.print') }}
             </button>
             <button type="button" class="iconbtn" (click)="moved.emit()" [disabled]="busy() || !auth.can('FILES_UPLOAD')" [title]="i18n.t('files.move')" [attr.aria-label]="i18n.t('files.move') + ': ' + r.name">

@@ -47,7 +47,7 @@ const DEFAULT_COLOR = '#b9b7b2';
             <input type="range" min="1" [max]="m.layerEnds.length" [ngModel]="layer()" (ngModelChange)="pickLayer($event)" [disabled]="following()" />
           </label>
           @if (isPrinting()) {
-            <button type="button" class="chip" [class.active]="following()" [attr.aria-pressed]="following()" (click)="follow.set(!follow())">{{ i18n.t('model.follow') }}</button>
+            <button type="button" class="chip" [class.active]="following()" [attr.aria-pressed]="following()" [title]="i18n.t('tip.follow')" (click)="follow.set(!follow())">{{ i18n.t('model.follow') }}</button>
           }
           @if (mode() === '3d') {
             <label class="chip color">{{ i18n.t('model.color') }}<input type="color" [ngModel]="color()" (ngModelChange)="setColor($event)" /></label>

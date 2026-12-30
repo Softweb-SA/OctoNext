@@ -32,16 +32,16 @@ import { ModalService } from '../../shared/ui/modal.service';
         @if (!auth.can('PRINT')) {
           <!-- nothing to offer -->
         } @else if (guard.jobInProgress()) {
-          <button type="button" class="btn big" (click)="togglePause()" [disabled]="busy()">
+          <button type="button" class="btn big" [title]="i18n.t(store.paused() ? 'tip.resume' : 'tip.pause')" (click)="togglePause()" [disabled]="busy()">
             <span class="material-symbols-rounded" aria-hidden="true">{{ store.paused() ? 'play_arrow' : 'pause' }}</span>
             {{ i18n.t(store.paused() ? 'job.resume' : 'job.pause') }}
           </button>
-          <button type="button" class="btn big danger" (click)="cancel()" [disabled]="busy()">
+          <button type="button" class="btn big danger" [title]="i18n.t('tip.cancel')" (click)="cancel()" [disabled]="busy()">
             <span class="material-symbols-rounded" aria-hidden="true">stop</span>
             {{ i18n.t('job.cancel') }}
           </button>
         } @else {
-          <button type="button" class="btn big primary" (click)="start()" [disabled]="busy() || !store.jobName() || !store.operational()">
+          <button type="button" class="btn big primary" [title]="i18n.t('tip.print')" (click)="start()" [disabled]="busy() || !store.jobName() || !store.operational()">
             <span class="material-symbols-rounded" aria-hidden="true">play_arrow</span>
             {{ i18n.t('job.print') }}
           </button>

@@ -24,6 +24,8 @@ import { PageHeaderComponent } from '../../shared/ui/page-header.component';
       <article class="card">
         <h2>{{ i18n.t('about.features') }}</h2>
         <ul>@for (key of features; track key) { <li>{{ i18n.t(key) }}</li> }</ul>
+        <h2>{{ i18n.t('about.updates') }}</h2>
+        <p>{{ i18n.t('about.updatesText') }}</p>
         <h2>{{ i18n.t('about.keys') }}</h2>
         <ul class="keys">
           @for (s of shortcuts; track s.key) { <li><kbd>{{ s.key }}</kbd> {{ i18n.t(s.label) }}</li> }

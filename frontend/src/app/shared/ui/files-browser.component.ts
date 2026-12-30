@@ -39,7 +39,7 @@ const GCODE = /\.(gcode|gco|g)$/i;
           <button type="button" class="btn" (click)="newFolder()" [disabled]="busy() || !auth.can('FILES_UPLOAD')">
             <span class="material-symbols-rounded" aria-hidden="true">create_new_folder</span>{{ i18n.t('files.newFolder') }}
           </button>
-          <button type="button" class="btn primary" (click)="picker.click()" [disabled]="uploads.progress() || !auth.can('FILES_UPLOAD')">
+          <button type="button" class="btn primary" [title]="i18n.t('tip.upload')" (click)="picker.click()" [disabled]="uploads.progress() || !auth.can('FILES_UPLOAD')">
             <span class="material-symbols-rounded" aria-hidden="true">cloud_upload</span>{{ i18n.t('files.upload') }}
           </button>
           <input #picker type="file" hidden multiple accept=".gcode,.gco,.g" (change)="onPicked(picker)" />

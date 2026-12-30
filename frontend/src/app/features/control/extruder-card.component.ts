@@ -21,8 +21,8 @@ import { clamp } from '../../core/utils/format';
         </label>
       </div>
       <div class="pair">
-        <button type="button" class="btn primary" (click)="run(1)" [disabled]="gcode.disabled()">{{ i18n.t('control.extrude') }}</button>
-        <button type="button" class="btn" (click)="run(-1)" [disabled]="gcode.disabled()">{{ i18n.t('control.retract') }}</button>
+        <button type="button" class="btn primary" [title]="i18n.t('tip.extrude')" (click)="run(1)" [disabled]="gcode.disabled()">{{ i18n.t('control.extrude') }}</button>
+        <button type="button" class="btn" [title]="i18n.t('tip.retract')" (click)="run(-1)" [disabled]="gcode.disabled()">{{ i18n.t('control.retract') }}</button>
       </div>
       <p class="dim">{{ i18n.t('control.coldHint') }}</p>
     </article>

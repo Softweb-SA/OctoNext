@@ -55,7 +55,7 @@ const TICK_MS = 220;
           <button type="button" class="chip" [class.active]="step() === s" (click)="step.set(s)">{{ s }}</button>
         }
       </div>
-      <button type="button" class="btn danger" (click)="motorsOff()" [disabled]="gcode.disabled()">{{ i18n.t('control.motorsOff') }}</button>
+      <button type="button" class="btn danger" [title]="i18n.t('tip.motorsOff')" (click)="motorsOff()" [disabled]="gcode.disabled()">{{ i18n.t('control.motorsOff') }}</button>
     </article>
   `,
   styles: `
