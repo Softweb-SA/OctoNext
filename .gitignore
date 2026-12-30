@@ -1,0 +1,35 @@
+node_modules/
+frontend/node_modules/
+frontend/.angular/
+frontend/dist/
+frontend/proxy.conf.json
+frontend/src/app/version.generated.ts
+octoprint_octonext/static/dist/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.DS_Store
+.env
+.env.*
+!.env.example
+logs/
+*.log
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.coverage
+coverage/
+.venv/
+
+# Retired source files, kept locally until their deletion is approved
+.dead-code/
+
+# Internal working notes: addresses and server access, never for a public repository
+AGENTS.md
+TODO.md
+OCTONEXT_PLAN.md
+
+# Printer backups: contain users and keys
+.local/

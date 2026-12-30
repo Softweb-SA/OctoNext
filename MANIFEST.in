@@ -1,0 +1,3 @@
+recursive-include octoprint_octonext/templates *
+recursive-include octoprint_octonext/static *
+global-exclude *.pyc .DS_Store

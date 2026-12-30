@@ -1,0 +1,26 @@
+{
+  "/api": {
+    "target": "http://octopi.local",
+    "secure": false,
+    "changeOrigin": true,
+    "headers": {
+      "X-Api-Key": "REPLACE_WITH_YOUR_OCTOPRINT_API_KEY"
+    }
+  },
+  "/sockjs": {
+    "target": "ws://octopi.local",
+    "ws": true,
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/webcam": {
+    "target": "http://octopi.local",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/plugin": {
+    "target": "http://octopi.local",
+    "secure": false,
+    "changeOrigin": true
+  }
+}

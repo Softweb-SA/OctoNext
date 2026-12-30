@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "OctoNext"
+description = "Modern, responsive interface for OctoPrint with light and dark theme"
+readme = "README.md"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [{ name = "SoftWeb Group" }]
+requires-python = ">=3.9,<4"
+dependencies = []
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://github.com/Softweb-SA/OctoNext"
+Changelog = "https://github.com/Softweb-SA/OctoNext/blob/main/CHANGELOG.md"
+
+[project.entry-points."octoprint.plugin"]
+octonext = "octoprint_octonext"
+
+[tool.setuptools]
+packages = ["octoprint_octonext"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+octoprint_octonext = ["templates/*", "static/**/*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "octoprint_octonext._version.__version__" }

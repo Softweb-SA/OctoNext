@@ -1,0 +1,197 @@
+// Shared building blocks. Components only add layout, never their own buttons, cards or fields.
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-width: 0;
+  padding: 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+
+  > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    min-height: 32px;
+  }
+
+  h2, h3 { margin: 0; font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
+}
+
+.btn, .iconbtn, .chip {
+  border: 1px solid var(--border);
+  background: rgb(var(--inset) / 0.45);
+  color: var(--on-bg);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+
+  &:hover:not(:disabled) { border-color: rgb(var(--cyan) / 0.5); background: rgb(var(--cyan) / 0.1); }
+  &:disabled { opacity: 0.45; cursor: not-allowed; }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 500;
+
+  &.big { min-height: 50px; padding-inline: 1.2rem; font-size: 0.95rem; font-weight: 600; }
+  &.full { width: 100%; }
+}
+
+.iconbtn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 10px;
+}
+
+.btn.primary, .chip.active, .btn.active {
+  border-color: rgb(var(--cyan) / 0.55);
+  background: linear-gradient(120deg, rgb(var(--cyan) / 0.26), rgb(var(--violet) / 0.26));
+  color: var(--on-tint);
+}
+.btn.primary:hover:not(:disabled) { background: linear-gradient(120deg, rgb(var(--cyan) / 0.38), rgb(var(--violet) / 0.38)); }
+
+.btn.danger, .iconbtn.danger { color: var(--red-text); }
+.btn.danger { border-color: rgb(var(--red) / 0.4); background: rgb(var(--red) / 0.12); }
+.btn.danger:hover:not(:disabled), .iconbtn.danger:hover:not(:disabled) { border-color: rgb(var(--red) / 0.6); background: rgb(var(--red) / 0.2); }
+
+.chip { min-height: 36px; padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 0.82rem; }
+
+.badge {
+  padding: 0.15rem 0.55rem;
+  border: 1px solid rgb(var(--cyan) / 0.3);
+  border-radius: 999px;
+  background: rgb(var(--cyan) / 0.1);
+  color: var(--accent);
+  font-size: 0.72rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+
+  > span { color: var(--on-bg-dim); font-size: 0.8rem; }
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgb(var(--inset) / 0.5);
+  color: var(--on-bg);
+  font: inherit;
+  font-size: 0.92rem;
+
+  &[type='number'] { text-align: right; font-variant-numeric: tabular-nums; }
+}
+
+.row { display: flex; align-items: center; gap: 0.5rem; }
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgb(var(--amber) / 0.4);
+  border-radius: var(--radius-sm);
+  background: rgb(var(--amber) / 0.1);
+  color: var(--warn);
+  font-size: 0.88rem;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--on-bg-dim);
+  font-size: 0.88rem;
+
+  .material-symbols-rounded { font-size: 36px; color: var(--accent); }
+  strong { color: var(--on-bg); }
+}
+
+.dim { color: var(--on-bg-dim); font-size: 0.8rem; }
+
+.led {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgb(var(--slate) / 0.5);
+
+  &.live { background: var(--good); box-shadow: 0 0 0 3px rgb(var(--green) / 0.18); }
+}
+
+// Menus that open from the tool buttons: above them in the sidebar, below them in the mobile top bar.
+.backdrop { position: fixed; inset: 0; z-index: 1; }
+
+.popover {
+  position: fixed;
+  z-index: 2;
+  bottom: 110px;
+  left: 12px;
+  width: min(320px, calc(100vw - 24px));
+  padding: 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--popover);
+  box-shadow: var(--shadow-lg);
+
+  @media (max-width: 900px) { inset: 62px 12px auto auto; }
+}
+
+// Set by ExpandableDirective: the card fills the window, above the sidebar.
+.card.expanded {
+  position: fixed;
+  inset: 12px;
+  z-index: 60;
+  height: auto !important;
+  background: var(--popover);
+  box-shadow: 0 0 0 100vmax rgba(2, 8, 16, 0.7);
+
+  > :last-child { flex: 1; min-height: 0; }
+}
+
+.logo {
+  display: block;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  background: url('../logo/logo-motion.svg') center / contain no-repeat;
+
+  &.loading { width: 96px; height: 96px; background-image: url('../logo/logo-motion.svg#loop'); }
+}
+
+// Inside app-root until Angular replaces it
+.splash {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.8rem;
+  min-height: 100dvh;
+
+  #octonext-root:has(+ #octonext-fallback:not([hidden])) & { display: none; }
+}
