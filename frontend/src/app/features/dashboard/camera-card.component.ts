@@ -14,12 +14,14 @@ import { WebcamViewComponent } from '../../shared/ui/webcam-view.component';
           <span class="material-symbols-rounded">{{ big.open() ? 'close_fullscreen' : 'open_in_full' }}</span>
         </button>
       </header>
-      <app-webcam-view />
+      <!-- Extra for mouse and finger, the button above does the same. "Try again" inside keeps its own click. -->
+      <app-webcam-view [class.big]="big.open()" (click)="!$any($event.target).closest('button') && big.toggle()" />
     </article>
   `,
   styles: `
     .card { height: 100%; }
-    app-webcam-view { width: 100%; }
+    app-webcam-view { width: 100%; cursor: zoom-in; }
+    app-webcam-view.big { cursor: zoom-out; }
   `,
 })
 export class CameraCardComponent {

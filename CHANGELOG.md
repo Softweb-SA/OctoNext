@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.5
+
+- A click on the camera picture opens it large, another one makes it small again.
+
 ## 0.8.4
 
 - Updates explained in About and in the README. OctoPrint finds new versions by itself about once a day, and "Update now" installs them. To look right away: Settings > Software Update > Check for updates.
