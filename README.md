@@ -4,6 +4,8 @@
 
 ![Dashboard with job, temperatures and chart](docs/dashboard.png)
 
+![Camera and 3D view side by side, files with pictures of the parts](docs/camera-3d-files.png)
+
 OctoNext is a plugin for OctoPrint. It covers the essentials for everyday printing. It is not a full replacement for the classic interface: settings, plugins and advanced work stay there, one click away.
 
 Works with OctoPrint 1.11 and 2.0 on Python 3.9 or newer. English, German, Greek, Spanish, French and Russian. No cloud, no tracking, no external requests: fonts and icons are part of the plugin.
