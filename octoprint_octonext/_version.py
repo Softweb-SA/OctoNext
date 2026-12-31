@@ -1,2 +1,2 @@
 # AUTO-GENERATED — do not edit. Synced from /version.json by scripts/sync-version.js.
-__version__ = "0.9.2"
+__version__ = "0.9.3"

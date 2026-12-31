@@ -10,7 +10,7 @@ import { WebcamViewComponent } from '../../shared/ui/webcam-view.component';
     <article class="card" appExpandable="camera" #big="expandable">
       <header>
         <h2>{{ i18n.t('camera.title') }}</h2>
-        <button type="button" class="iconbtn" (click)="big.toggle()" [title]="i18n.t(big.open() ? 'common.shrink' : 'common.enlarge') + ' (C)'" aria-keyshortcuts="C" [attr.aria-label]="i18n.t(big.open() ? 'common.shrink' : 'common.enlarge')">
+        <button type="button" class="iconbtn" (click)="big.toggle()" [title]="i18n.t(big.open() ? 'common.shrink' : 'common.enlarge')" [attr.aria-label]="i18n.t(big.open() ? 'common.shrink' : 'common.enlarge')">
           <span class="material-symbols-rounded">{{ big.open() ? 'close_fullscreen' : 'open_in_full' }}</span>
         </button>
       </header>

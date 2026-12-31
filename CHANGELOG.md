@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.3
+
+- `C` opens the camera page, and the menu shows the key like for the other pages. On the dashboard a click on the picture still makes it large.
+
 ## 0.9.2
 
 - Fixed: right after OctoPrint started, for example after an update, the first page could be the classic interface instead of OctoNext.

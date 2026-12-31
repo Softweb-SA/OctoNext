@@ -3,7 +3,7 @@ import { TranslationKey } from '../i18n/en';
 /** Keys that open something. None of them moves or heats the printer. */
 export const SHORTCUTS: { key: string; label: TranslationKey; path: string; expand?: string; focus?: string }[] = [
   { key: 'K', label: 'files.search', path: '/dashboard', focus: 'file-search' },
-  { key: 'C', label: 'camera.title', path: '/dashboard', expand: 'camera' },
+  { key: 'C', label: 'camera.title', path: '/camera' },
   { key: '3', label: 'model.title', path: '/dashboard', expand: 'model' },
   { key: 'D', label: 'nav.dashboard', path: '/dashboard' },
   { key: 'M', label: 'nav.control', path: '/control' },
