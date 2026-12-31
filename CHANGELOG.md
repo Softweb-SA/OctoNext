@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.0
+
+- Settings in one window: a list on the left with the basics first, then all settings of OctoPrint and its plugins. No new tab and no classic interface any more.
+
 ## 0.10.0
 
 - All settings of OctoPrint and its plugins in the look of OctoNext, light or dark. They open from the settings page in a new tab, and closing them leads back.
