@@ -29,6 +29,10 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "logo-motion.svg",
+                "input": "src/logo"
               }
             ],
             "styles": [

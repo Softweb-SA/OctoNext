@@ -6,10 +6,11 @@
     </a>
 
     <nav>
-      @for (item of nav; track item.path) {
-        <a [routerLink]="item.path" routerLinkActive="active" [class.wide-only]="item.path === '/about'" ariaCurrentWhenActive="page" [title]="i18n.t(item.label) + (keyOf(item.path) ? ' (' + keyOf(item.path) + ')' : '')" [attr.aria-keyshortcuts]="keyOf(item.path) || null">
+      @for (item of nav(); track item.path) {
+        <a [routerLink]="item.path" routerLinkActive="active" [class.wide-only]="item.wideOnly" ariaCurrentWhenActive="page" [title]="i18n.t(item.label) + (keyOf(item.path) ? ' (' + keyOf(item.path) + ')' : '')" [attr.aria-keyshortcuts]="keyOf(item.path) || null">
           <span class="material-symbols-rounded" aria-hidden="true">{{ item.icon }}</span>
           <span>{{ i18n.t(item.label) }}</span>
+          @if (item.path === '/settings' && updates.available().length) { <span class="dot" role="img" [attr.aria-label]="i18n.t('about.updates')"></span> }
         </a>
       }
     </nav>
@@ -29,6 +30,7 @@
   </aside>
 
   <main>
+    <app-update-banner />
     <router-outlet />
     <ng-container [ngTemplateOutlet]="credit" />
   </main>

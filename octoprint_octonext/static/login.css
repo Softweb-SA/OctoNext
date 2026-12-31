@@ -1,0 +1,49 @@
+/* OctoPrint's login page in the look of OctoNext. Only styles: the form and its scripts are OctoPrint's own. */
+:root {
+  color-scheme: dark;
+  --bg: radial-gradient(900px 600px at 85% -10%, rgb(167 139 250 / 0.22), transparent 60%), radial-gradient(900px 600px at 0% 110%, rgb(56 224 255 / 0.14), transparent 60%), linear-gradient(160deg, #07101b, #0d1a2b 55%, #122236);
+  --card: rgb(20 32 52 / 0.86);
+  --field: rgb(7 16 27 / 0.6);
+  --text: #e7eef7;
+  --dim: #94a3b8;
+  --line: rgb(148 163 184 / 0.32);
+  --accent: #38e0ff;
+  --title: linear-gradient(120deg, #e7eef7 10%, #38e0ff 50%, #a78bfa 100%);
+  --button: linear-gradient(120deg, #1ec8ea, #7c4dff);
+  --error: #fda4a4;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: radial-gradient(900px 600px at 85% -10%, rgb(124 58 237 / 0.16), transparent 60%), radial-gradient(900px 600px at 0% 110%, rgb(8 145 178 / 0.14), transparent 60%), linear-gradient(160deg, #f4f7fb, #e8eef5 55%, #dde6ef);
+    --card: rgb(255 255 255 / 0.92);
+    --field: #fff;
+    --text: #152630;
+    --dim: #4b5d70;
+    --line: rgb(71 85 105 / 0.32);
+    --accent: #0e7490;
+    --title: linear-gradient(120deg, #152630 10%, #0e7490 50%, #7c3aed 100%);
+    --button: linear-gradient(120deg, #0e7490, #6d28d9);
+    --error: #b91c1c;
+  }
+}
+html { min-height: 100%; background: var(--bg) fixed; }
+body { min-height: 100vh; box-sizing: border-box; padding: 24px 16px; background: none; color: var(--text); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+#login, #mfa { box-sizing: border-box; width: 100%; max-width: 400px; margin: max(4vh, 12px) auto 0; }
+#login::before, #mfa::before { content: ''; display: block; width: 96px; height: 96px; margin: 0 auto 18px; background: url('dist/browser/logo-motion.svg') center / contain no-repeat; }
+.form-signin { box-sizing: border-box; max-width: none; margin: 0; padding: 28px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: 0 30px 80px rgb(0 0 0 / 0.3); color: var(--text); }
+.form-signin .form-signin-heading { margin: 0 0 18px; font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; background: var(--title); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.form-signin p { color: var(--dim); line-height: 1.5; }
+.form-signin input[type='text'], .form-signin input[type='password'] { box-sizing: border-box; width: 100%; height: 46px; margin-bottom: 14px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--field); box-shadow: none; color: var(--text); font-size: 16px; }
+.form-signin input::placeholder { color: var(--dim); opacity: 1; }
+.form-signin input[type='text']:focus, .form-signin input[type='password']:focus { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 1px; box-shadow: none; }
+.form-signin .checkbox { min-height: 24px; margin: 4px 0 18px; color: var(--text); font-size: 14px; }
+.form-signin input[type='checkbox'] { accent-color: var(--accent); }
+.form-signin a, .form-signin a:hover { color: var(--accent); font-weight: 600; text-decoration: none; }
+.form-signin a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.form-signin .btn { min-height: 46px; border: 0; border-radius: 12px; font-size: 16px; font-weight: 600; text-shadow: none; box-shadow: none; }
+.form-signin .btn-primary, .form-signin .btn-primary:hover, .form-signin .btn-primary:focus, .form-signin .btn-primary:active { background: var(--button); color: #fff; }
+.form-signin .btn-primary:hover { filter: brightness(1.08); }
+.form-signin .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.form-signin .alert-error { padding: 10px 14px; border: 1px solid var(--error); border-radius: 12px; background: none; color: var(--error); text-shadow: none; }
+#mfa .accordion-group { border-color: var(--line); border-radius: 12px; }

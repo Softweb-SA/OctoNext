@@ -10,6 +10,10 @@ export const routes: Routes = [
     loadComponent: () => import('./features/control/control.page').then((m) => m.ControlPage)
   },
   {
+    path: 'settings',
+    loadComponent: () => import('./features/settings/settings.page').then((m) => m.SettingsPage)
+  },
+  {
     path: 'about',
     loadComponent: () => import('./features/about/about.page').then((m) => m.AboutPage)
   },

@@ -1,4 +1,4 @@
-import { HttpClient, HttpEvent, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpEvent, HttpHeaders } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, map, of, switchMap } from 'rxjs';
 import { CurrentUserResponse } from '../models/auth.model';
@@ -7,6 +7,9 @@ import { JobResponse } from '../models/job.model';
 import { PrinterResponse } from '../models/printer.model';
 import { TimelapseConfig, TimelapseResponse } from '../models/timelapse.model';
 import { WebcamSettings } from '../models/webcam.model';
+import type { UpdateCheckResponse } from './updates.service';
+
+export interface CameraSettings { stream: string; snapshot: string; flipH: boolean; flipV: boolean; rotate90: boolean; }
 
 /** Only OctoPrint 2 knows connectors; 1.x ignores the header and answers without preferredConnector. */
 const V2 = new HttpHeaders({ 'X-OctoPrint-Api-Version': '2.0.0' });
@@ -95,6 +98,38 @@ export class ApiService {
 
   setStartPage(value: boolean): Observable<unknown> {
     return this.http.post('/api/settings', { plugins: { octonext: { default: value } } });
+  }
+
+  /** The built-in camera plugin. */
+  getCameraSettings(): Observable<CameraSettings> {
+    return this.http.get<{ plugins?: { classicwebcam?: Partial<CameraSettings> } }>('/api/settings').pipe(
+      map(({ plugins }) => {
+        const c = plugins?.classicwebcam ?? {};
+        return { stream: c.stream ?? '', snapshot: c.snapshot ?? '', flipH: Boolean(c.flipH), flipV: Boolean(c.flipV), rotate90: Boolean(c.rotate90) };
+      })
+    );
+  }
+
+  saveCameraSettings({ stream, snapshot, flipH, flipV, rotate90 }: CameraSettings): Observable<unknown> {
+    return this.http.post('/api/settings', { plugins: { classicwebcam: { stream: stream.trim(), snapshot: snapshot.trim(), flipH, flipV, rotate90 } } });
+  }
+
+  // Updates
+
+  checkUpdates(force: boolean): Observable<UpdateCheckResponse> {
+    return this.http.get<UpdateCheckResponse>('/plugin/softwareupdate/check', { params: force ? { force: true } : {} });
+  }
+
+  installUpdate(id: string): Observable<unknown> {
+    return this.http.post('/plugin/softwareupdate/update', { targets: [id] });
+  }
+
+  /** Whether OctoPrint answers. A refusal is an answer; 5xx comes from the proxy or from a server that is still starting. */
+  isUp(): Observable<boolean> {
+    return this.http.get('/api/version').pipe(
+      map(() => true),
+      catchError((e: HttpErrorResponse) => of(e.status > 0 && e.status < 500))
+    );
   }
 
   // Job

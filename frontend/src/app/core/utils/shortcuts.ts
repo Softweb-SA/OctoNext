@@ -10,6 +10,7 @@ export const SHORTCUTS: { key: string; label: TranslationKey; path: string; expa
   { key: 'G', label: 'nav.viewer', path: '/viewer' },
   { key: 'L', label: 'nav.timelapse', path: '/timelapse' },
   { key: 'T', label: 'nav.terminal', path: '/terminal' },
+  { key: 'S', label: 'nav.settings', path: '/settings' },
   { key: '?', label: 'nav.about', path: '/about' },
 ];
 

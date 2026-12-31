@@ -1,4 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { finalize, switchMap } from 'rxjs/operators';
@@ -16,10 +17,10 @@ type Action = 'restart' | 'reboot' | 'shutdown';
 
 @Component({
   selector: 'app-power-menu',
-  imports: [PasswordFormComponent],
+  imports: [PasswordFormComponent, RouterLink],
   host: { '(document:keydown.escape)': 'close()' },
   template: `
-    <button type="button" class="iconbtn" (click)="open() ? close() : show()" [attr.aria-expanded]="open()" [title]="i18n.t('power.title')" [attr.aria-label]="i18n.t('power.title')">
+    <button type="button" class="iconbtn" (click)="open() ? close() : open.set(true)" [attr.aria-expanded]="open()" [title]="i18n.t('power.title')" [attr.aria-label]="i18n.t('power.title')">
       <span class="material-symbols-rounded">power_settings_new</span>
     </button>
     @if (open()) {
@@ -36,11 +37,8 @@ type Action = 'restart' | 'reboot' | 'shutdown';
           <button type="button" class="btn full" (click)="passwordFor.set(auth.user().name)" [disabled]="!auth.user().name">
             <span class="material-symbols-rounded" aria-hidden="true">lock_reset</span>{{ i18n.t('power.changePassword') }}
           </button>
-          @if (auth.can('SETTINGS') && startPage() !== null) {
-            <label class="btn full">
-              <input type="checkbox" [checked]="startPage()" (change)="setStartPage($any($event.target).checked)" [disabled]="busy()" />
-              {{ i18n.t('power.startPage') }}
-            </label>
+          @if (auth.can('SETTINGS')) {
+            <a class="btn full" routerLink="/settings" (click)="close()"><span class="material-symbols-rounded" aria-hidden="true">settings</span>{{ i18n.t('nav.settings') }}</a>
           }
           @if (auth.can('SYSTEM')) {
             @for (a of actions; track a.id) {
@@ -79,26 +77,6 @@ export class PowerMenuComponent {
     { id: 'reboot', label: 'power.reboot', icon: 'cached' },
     { id: 'shutdown', label: 'power.shutdown', icon: 'power_off' },
   ];
-
-  /** null until the server has answered. */
-  protected readonly startPage = signal<boolean | null>(null);
-
-  protected show() {
-    this.open.set(true);
-    if (this.auth.can('SETTINGS')) this.api.isStartPage().subscribe({ next: (v) => this.startPage.set(v), error: () => undefined });
-  }
-
-  protected setStartPage(value: boolean) {
-    this.busy.set(true);
-    this.startPage.set(value);
-    this.api.setStartPage(value).pipe(finalize(() => this.busy.set(false))).subscribe({
-      next: () => this.feedback.info(this.i18n.t(value ? 'power.startPageOn' : 'power.startPageOff')),
-      error: () => {
-        this.startPage.set(!value);
-        this.feedback.error(this.i18n.t('common.failed'));
-      },
-    });
-  }
 
   protected close() {
     this.open.set(false);

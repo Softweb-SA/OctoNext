@@ -8,21 +8,24 @@ import { ConfigService } from './core/services/config.service';
 import { ExpandService } from './core/services/expand.service';
 import { PrinterMonitorService } from './core/services/printer-monitor.service';
 import { ThemeService } from './core/services/theme.service';
+import { UpdatesService } from './core/services/updates.service';
 import { SHORTCUTS, shortcutFor } from './core/utils/shortcuts';
 import { LanguageMenuComponent } from './shared/ui/language-menu.component';
 import { ModalHostComponent } from './shared/ui/modal-host.component';
 import { NotificationsBellComponent } from './shared/ui/notifications-bell.component';
 import { PowerMenuComponent } from './shared/ui/power-menu.component';
 import { TooltipComponent } from './shared/ui/tooltip.component';
+import { UpdateBannerComponent } from './shared/ui/update-banner.component';
 
 @Component({
   selector: 'app-root',
-  imports: [LanguageMenuComponent, ModalHostComponent, NgTemplateOutlet, NotificationsBellComponent, PowerMenuComponent, RouterLink, RouterLinkActive, RouterOutlet, TooltipComponent],
+  imports: [LanguageMenuComponent, ModalHostComponent, NgTemplateOutlet, NotificationsBellComponent, PowerMenuComponent, RouterLink, RouterLinkActive, RouterOutlet, TooltipComponent, UpdateBannerComponent],
   templateUrl: './app.shell.html',
   styleUrl: './app.scss',
   host: { '(document:keydown)': 'onKey($event)' },
 })
 export class App {
+  private readonly auth = inject(AuthService);
   private readonly config = inject(ConfigService);
   private readonly router = inject(Router);
   private readonly expand = inject(ExpandService);
@@ -31,18 +34,22 @@ export class App {
   protected readonly themeLabel = computed(() => this.i18n.t(this.theme.theme() === 'dark' ? 'theme.toLight' : 'theme.toDark'));
   protected readonly version = this.config.config.version;
   protected readonly classicUrl = this.config.url('/?octonext=0');
-  protected readonly nav: { path: string; label: TranslationKey; icon: string }[] = [
+  protected readonly updates = inject(UpdatesService);
+  // On phones the bar has room for six; the others are in the power menu and at the end of the page.
+  private readonly pages: { path: string; label: TranslationKey; icon: string; wideOnly?: boolean }[] = [
     { path: '/dashboard', label: 'nav.dashboard', icon: 'space_dashboard' },
     { path: '/control', label: 'nav.control', icon: 'tune' },
     { path: '/camera', label: 'camera.title', icon: 'videocam' },
     { path: '/timelapse', label: 'nav.timelapse', icon: 'movie' },
     { path: '/viewer', label: 'nav.viewer', icon: 'layers' },
     { path: '/terminal', label: 'nav.terminal', icon: 'terminal' },
-    { path: '/about', label: 'nav.about', icon: 'info' },
+    { path: '/settings', label: 'nav.settings', icon: 'settings', wideOnly: true },
+    { path: '/about', label: 'nav.about', icon: 'info', wideOnly: true },
   ];
+  protected readonly nav = computed(() => this.pages.filter((p) => p.path !== '/settings' || this.auth.can('SETTINGS')));
 
   constructor() {
-    inject(AuthService).load();
+    this.auth.load();
     inject(PrinterMonitorService).start();
   }
 

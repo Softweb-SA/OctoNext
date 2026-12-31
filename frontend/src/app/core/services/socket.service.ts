@@ -3,6 +3,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { CurrentMessage, PrinterStore } from '../state/printer.store';
 import { ConfigService } from './config.service';
 import { NotificationsService } from './notifications.service';
+import { UpdatesService } from './updates.service';
 
 export type SocketStatus = 'connecting' | 'connected' | 'disconnected';
 
@@ -21,6 +22,7 @@ export class SocketService {
   private readonly config = inject(ConfigService);
   private readonly store = inject(PrinterStore);
   private readonly notifications = inject(NotificationsService);
+  private readonly updates = inject(UpdatesService);
   private socket: WebSocket | null = null;
   private attempt = 0;
 
@@ -44,6 +46,7 @@ export class SocketService {
       this.status.set('disconnected');
       this.lastData = 0;
       this.store.forgetState();
+      this.updates.connectionLost();
       setTimeout(() => this.connect(), Math.min(1000 * 2 ** ++this.attempt, 15000));
     };
   }
@@ -82,7 +85,8 @@ export class SocketService {
     }
     if (message.current) this.store.applyCurrent(message.current);
     if (message.event?.type) this.notifications.handleEvent(message.event.type, message.event.payload ?? null);
-    if (message.plugin) this.notifications.handlePluginMessage(message.plugin.plugin, message.plugin.data);
+    if (message.plugin?.plugin === 'softwareupdate') this.updates.handleMessage(message.plugin.data);
+    else if (message.plugin) this.notifications.handlePluginMessage(message.plugin.plugin, message.plugin.data);
     if (message.reauthRequired) this.authenticate(socket);
   }
 }

@@ -12,9 +12,11 @@ Works with OctoPrint 1.11 and 2.0 on Python 3.9 or newer. English, German, Greek
 
 ## Screenshots
 
-| 3D view | G-code viewer | Phone |
-|---|---|---|
-| ![3D view of a part](docs/3d-view.png) | ![One layer from above](docs/gcode-viewer.png) | <img src="docs/phone.png" width="200" alt="Dashboard on a phone"> |
+| 3D view | G-code viewer |
+|---|---|
+| ![3D view of a part](docs/3d-view.png) | ![One layer from above](docs/gcode-viewer.png) |
+| **Settings and updates** | **Phone** |
+| ![Settings page with an update that is ready to install](docs/settings.png) | <p align="center"><img src="docs/phone.png" width="200" alt="Dashboard on a phone"></p> |
 
 ## Features
 
@@ -26,9 +28,11 @@ Works with OctoPrint 1.11 and 2.0 on Python 3.9 or newer. English, German, Greek
 - **Control**: buttons or joystick, extruder, temperatures, fan.
 - **Timelapse**: watch, download and delete videos, choose when pictures are taken.
 - **Terminal**: live log and G-code.
-- **Light and dark theme**: follows the system until you choose.
+- **Updates**: a message at the top when there is a new version, one button to install it.
+- **Settings**: camera, start page and updates; one click to the right place in the classic settings for the rest.
+- **Light and dark theme**: follows the system until you choose. The login page follows the system.
 - **Phones and tablets**: bottom navigation, large touch targets, full screen from the home screen.
-- **Keyboard**: `K` search, `C` camera, `3` 3D view, `D` dashboard, `M` control, `G` G-code viewer, `L` timelapse, `T` terminal, `?` help, `Esc` close. No key moves the printer.
+- **Keyboard**: `K` search, `C` camera, `3` 3D view, `D` dashboard, `M` control, `G` G-code viewer, `L` timelapse, `T` terminal, `S` settings, `?` help, `Esc` close. No key moves the printer.
 - **Permissions**: buttons follow the OctoPrint permissions of the account.
 
 Layers are counted from the comments of Cura, PrusaSlicer, SuperSlicer, OrcaSlicer, Bambu Studio, ideaMaker and Simplify3D. Without such comments the layer is simply not shown.
@@ -42,7 +46,7 @@ You need OctoPrint 1.11 or newer and an administrator account. It takes about tw
 3. Paste this address into the field **... from URL** and click **Install**:
 
    ```
-   https://github.com/Softweb-SA/OctoNext/releases/download/0.8.5/octonext-0.8.5-py3-none-any.whl
+   https://github.com/Softweb-SA/OctoNext/releases/download/0.9.0/octonext-0.9.0-py3-none-any.whl
    ```
 
 4. When it is done, click **Restart now** and wait until OctoPrint is back.
@@ -52,11 +56,11 @@ Nothing else to configure. Camera, connection and users come from OctoPrint.
 
 **Without internet on the printer:** download the `.whl` file from the [latest release](https://github.com/Softweb-SA/OctoNext/releases/latest) and choose it under **... from an uploaded file** in the same window. Do not use "Source code (zip)", it does not contain the built interface.
 
-**Open OctoNext first:** tick `Start with OctoNext` in its power menu. The classic interface stays one click away.
+**Open OctoNext first:** tick `Start with OctoNext` in its settings. The login page then gets the look of OctoNext too. The classic interface stays one click away.
 
 ### Update
 
-OctoPrint looks for new versions by itself, about once a day, and shows a message in the classic interface with the button **Update now**. To look right away: **Settings > Software Update > Check for updates**.
+OctoPrint looks for new versions by itself, about once a day. OctoNext then shows a message at the top with the button **Install**. To look right away: **Settings > Check now**. In the classic interface: **Settings > Software Update > Check for updates**.
 
 ### Remove
 
@@ -145,7 +149,7 @@ Try changes against a local OctoPrint with its virtual printer, not against a ma
 ## Release
 
 1. Change `version.json`, run `node scripts/sync-version.js`, update `CHANGELOG.md`, commit.
-2. Tag with the plain version, without a "v" (`0.8.5`), and push the tag. OctoPrint puts the tag into the download URL.
+2. Tag with the plain version, without a "v" (`0.9.0`), and push the tag. OctoPrint puts the tag into the download URL.
 3. GitHub Actions tests, builds and publishes the release.
 
 ## About

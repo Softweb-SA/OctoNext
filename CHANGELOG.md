@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0
+
+- Updates inside OctoNext: a message at the top when there is a new version of OctoNext, OctoPrint or another plugin, with one button to install it. Administrators only, never during a print.
+- Settings page: updates, camera, start page. Buttons open plugins, printer profile, connection, users, backup and logs at the right place in the classic settings.
+- The login page has the look of OctoNext when it is the start page, light or dark like your system.
+
 ## 0.8.5
 
 - A click on the camera picture opens it large, another one makes it small again.

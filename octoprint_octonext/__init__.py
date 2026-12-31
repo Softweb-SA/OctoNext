@@ -57,10 +57,22 @@ class OctonextPlugin(
         self._temperatures = TemperatureLog()
         self._printer.register_callback(_TemperatureCallback(self._temperatures))
 
+    # Assets of the classic interface
+
+    def get_assets(self):
+        return {"js": ["classic.js"]}
+
     # Settings
 
     def get_settings_defaults(self):
         return {"default": False}  # True: "/" opens OctoNext instead of the classic interface
+
+    # Login page of OctoPrint. It keeps its own look for those who start with the classic interface.
+
+    def get_login_styles(self):
+        if not self._settings.get_boolean(["default"]):
+            return []
+        return [flask.url_for("plugin.octonext.static", filename="login.css", v=__version__)]
 
     # Templates
 
@@ -259,4 +271,5 @@ def __plugin_load__():
     __plugin_implementation__ = OctonextPlugin()
     __plugin_hooks__ = {
         "octoprint.plugin.softwareupdate.check_config": __plugin_implementation__.get_update_information,
+        "octoprint.theming.login": __plugin_implementation__.get_login_styles,
     }
