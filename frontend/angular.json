@@ -38,7 +38,6 @@
             "styles": [
               "node_modules/@fontsource-variable/inter/index.css",
               "node_modules/@fontsource-variable/jetbrains-mono/index.css",
-              "node_modules/@fontsource/material-symbols-rounded/400.css",
               "src/styles.scss"
             ]
           },

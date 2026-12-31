@@ -27,6 +27,7 @@ _CSP = "; ".join(
         "script-src 'self'",
         "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data: blob: http: https:",
+        "font-src 'self' data:",  # the icons are part of the stylesheet
         "connect-src 'self' ws: wss:",
         "object-src 'none'",
         "base-uri 'none'",

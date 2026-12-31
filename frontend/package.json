@@ -1,6 +1,6 @@
 {
   "name": "frontend",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -22,7 +22,6 @@
     "@angular/router": "^22.3.4",
     "@fontsource-variable/inter": "^6.0.1",
     "@fontsource-variable/jetbrains-mono": "^6.0.1",
-    "@fontsource/material-symbols-rounded": "^6.0.0",
     "rxjs": "~7.8.0",
     "three": "^0.188.0",
     "tslib": "^2.3.0"
@@ -31,6 +30,7 @@
     "@angular/build": "^22.3.2",
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.4",
+    "@fontsource/material-symbols-rounded": "6.0.0",
     "@types/three": "^0.188.0",
     "jsdom": "^28.0.0",
     "prettier": "^3.8.1",

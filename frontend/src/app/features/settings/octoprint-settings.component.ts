@@ -5,7 +5,8 @@ import { ConfigService } from '../../core/services/config.service';
 import { FeedbackService } from '../../core/services/feedback.service';
 import { ThemeService } from '../../core/services/theme.service';
 
-export interface ClassicTab { id: string; label: string; group: string; }
+/** group: 0 printer, 1 features, 2 OctoPrint itself, 3 plugins. */
+export interface ClassicTab { id: string; label: string; group: number; }
 
 const SLOW_MS = 30_000;
 

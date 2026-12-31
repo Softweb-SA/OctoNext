@@ -20,17 +20,20 @@ import { UpdatesCardComponent } from './updates-card.component';
       <div class="layout">
         <nav class="card" [attr.aria-label]="i18n.t('nav.settings')">
           <button type="button" [class.active]="!tab()" [attr.aria-current]="!tab() || null" (click)="tab.set(null)"><span class="material-symbols-rounded" aria-hidden="true">tune</span>{{ i18n.t('settings.basics') }}</button>
-          <span class="group">OctoPrint</span>
           @for (l of links; track l.tab) {
             <button type="button" [class.active]="tab() === l.tab" [attr.aria-current]="tab() === l.tab || null" (click)="open(l.tab)"><span class="material-symbols-rounded" aria-hidden="true">{{ l.icon }}</span>{{ i18n.t(l.label) }}</button>
           }
-          @if (more().length) {
-            @for (t of more(); track t.id; let i = $index) {
-              @if (t.group !== more()[i - 1]?.group) { <span class="group">{{ t.group }}</span> }
-              <button type="button" [class.active]="tab() === t.id" [attr.aria-current]="tab() === t.id || null" (click)="open(t.id)">{{ t.label }}</button>
+          @for (g of groups; track g; let n = $index) {
+            <button type="button" class="group" [attr.aria-expanded]="group() === n" [attr.aria-controls]="'settings-group-' + n" (click)="toggle(n)">
+              {{ g === 'OctoPrint' ? g : i18n.t($any(g)) }}<span class="material-symbols-rounded" aria-hidden="true">{{ group() === n ? 'expand_less' : 'expand_more' }}</span>
+            </button>
+            @if (group() === n) {
+              <div class="items" [id]="'settings-group-' + n">
+                @for (t of more(); track t.id) {
+                  @if (t.group === n) { <button type="button" [class.active]="tab() === t.id" [attr.aria-current]="tab() === t.id || null" (click)="open(t.id)">{{ t.label }}</button> }
+                } @empty { <span class="dim" role="status">{{ i18n.t('settings.loading') }}</span> }
+              </div>
             }
-          } @else {
-            <button type="button" (click)="open(tab() ?? 'server')"><span class="material-symbols-rounded" aria-hidden="true">expand_more</span>{{ i18n.t('settings.all') }}</button>
           }
         </nav>
 
@@ -54,12 +57,16 @@ import { UpdatesCardComponent } from './updates-card.component';
   styles: `
     .layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 1rem; align-items: start; }
     [hidden] { display: none !important; }
-    nav { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.7rem; position: sticky; top: 1rem; max-height: calc(100dvh - 7rem); overflow-y: auto; }
+    nav { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.7rem; position: sticky; top: 1rem; max-height: calc(100dvh - 7rem); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
     nav button { display: flex; flex: none; align-items: center; gap: 0.6rem; min-height: 40px; padding: 0.4rem 0.7rem; border: 1px solid transparent; border-radius: 10px; background: none; color: var(--on-bg-dim); font: inherit; font-size: 0.9rem; font-weight: 500; text-align: left; cursor: pointer; }
     nav button:hover { color: var(--on-bg); background: rgb(var(--slate) / 0.1); }
     nav button.active { color: var(--on-bg); border-color: rgb(var(--cyan) / 0.35); background: linear-gradient(120deg, rgb(var(--cyan) / 0.18), rgb(var(--violet) / 0.18)); }
     nav .material-symbols-rounded { font-size: 20px; }
-    .group { flex: none; padding: 0.7rem 0.7rem 0.2rem; color: var(--on-bg-dim); font-size: 0.75rem; font-weight: 600; }
+    nav .group { justify-content: space-between; }
+    nav .group[aria-expanded='true'] { color: var(--on-bg); }
+    .items { display: flex; flex: none; flex-direction: column; gap: 0.1rem; margin: 0 0 0.3rem 0.9rem; padding-left: 0.5rem; border-left: 1px solid var(--border-strong); }
+    .items button { min-height: 34px; font-size: 0.85rem; }
+    .items .dim { padding: 0.4rem 0.7rem; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
     .wide { grid-column: 1 / -1; }
     .check { display: flex; align-items: flex-start; gap: 0.7rem; line-height: 1.5; cursor: pointer; }
@@ -68,9 +75,8 @@ import { UpdatesCardComponent } from './updates-card.component';
     @media (max-width: 1200px) { .grid { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 900px) {
       .layout { grid-template-columns: minmax(0, 1fr); }
-      nav { position: static; flex-direction: row; overflow-x: auto; max-height: none; }
-      .group { display: none; }
-      nav button { white-space: nowrap; }
+      nav { position: static; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); max-height: none; }
+      .items { grid-column: 1 / -1; }
     }
   `,
 })
@@ -103,6 +109,19 @@ export class SettingsPage {
     effect(() => {
       if (this.auth.can('SETTINGS')) untracked(() => this.api.isStartPage().subscribe({ next: (v) => this.startPage.set(v), error: () => undefined }));
     });
+  }
+
+  // In the order of OctoPrint's own list
+  protected readonly groups = ['settings.groupPrinter', 'settings.groupFeatures', 'OctoPrint', 'settings.groupPlugins'];
+  /** The one that is unfolded. */
+  protected readonly group = signal<number | null>(null);
+
+  protected toggle(n: number) {
+    this.group.update((g) => (g === n ? null : n));
+    if (!this.loaded()) {
+      this.classicTab.set('server'); // the names in the groups come from OctoPrint's dialog
+      this.loaded.set(true);
+    }
   }
 
   protected open(tab: string) {

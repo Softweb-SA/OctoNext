@@ -46,7 +46,7 @@ You need OctoPrint 1.11 or newer and an administrator account. It takes about tw
 3. Paste this address into the field **... from URL** and click **Install**:
 
    ```
-   https://github.com/Softweb-SA/OctoNext/releases/download/0.11.0/octonext-0.11.0-py3-none-any.whl
+   https://github.com/Softweb-SA/OctoNext/releases/download/0.11.1/octonext-0.11.1-py3-none-any.whl
    ```
 
 4. When it is done, click **Restart now** and wait until OctoPrint is back.
@@ -146,15 +146,19 @@ python3 -m unittest discover -s tests
 
 Try changes against a local OctoPrint with its virtual printer, not against a machine that prints.
 
+## Icons
+
+The icon font holds only the icons in `frontend/src/icons.txt`. After adding a name there, run `scripts/icons.sh`; a test finds names that are missing.
+
 ## Release
 
 1. Change `version.json`, run `node scripts/sync-version.js`, update `CHANGELOG.md`, commit.
-2. Tag with the plain version, without a "v" (`0.11.0`), and push the tag. OctoPrint puts the tag into the download URL.
+2. Tag with the plain version, without a "v" (`0.11.1`), and push the tag. OctoPrint puts the tag into the download URL.
 3. GitHub Actions tests, builds and publishes the release.
 
 ## About
 
-Created with ♥ by [SoftWeb Group](https://softweb.group). Used and tested on a Creality Ender 3 Pro with a Raspberry Pi 3 B+. All versions are in the [changelog](CHANGELOG.md).
+Created with ♥ by [Softweb Group](https://softweb.group). Used and tested on a Creality Ender 3 Pro with a Raspberry Pi 3 B+. All versions are in the [changelog](CHANGELOG.md).
 
 ## License
 

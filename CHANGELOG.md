@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.1
+
+- Settings: the list on the left keeps its length. Four groups unfold on a click, one at a time.
+- Fixed: names like "space_dashboard" were visible for a moment instead of the icons. The icons now come with the page and need 8 KB instead of 350.
+
 ## 0.11.0
 
 - Settings in one window: a list on the left with the basics first, then all settings of OctoPrint and its plugins. No new tab and no classic interface any more.

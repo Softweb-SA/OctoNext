@@ -10,9 +10,9 @@
   try { setTheme(localStorage.getItem('octonext.theme')); } catch (e) { setTheme('dark'); }
 
   function tabs() {
-    var group = '';
+    var group = -1; // by number, the names depend on the language of OctoPrint
     return $('#settingsTabs > li').get().reduce(function (list, li) {
-      if (li.classList.contains('nav-header')) group = li.innerText.trim();
+      if (li.classList.contains('nav-header')) group++;
       else if (li.style.display !== 'none') list.push({ id: li.id.replace(/^settings_|_link$/g, ''), label: li.innerText.trim(), group: group });
       return list;
     }, []);

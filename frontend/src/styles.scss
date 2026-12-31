@@ -1,4 +1,5 @@
 @use '@angular/material' as mat;
+@use 'styles/icons';
 @use 'styles/ui';
 
 html {
@@ -119,6 +120,8 @@ a { color: var(--accent); text-decoration: none; }
 
 .material-symbols-rounded {
   display: inline-block;
+  width: 1em;
+  overflow: hidden;
   font: normal 400 20px/1 'Material Symbols Rounded';
   white-space: nowrap;
   user-select: none;

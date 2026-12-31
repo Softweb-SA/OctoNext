@@ -229,7 +229,9 @@ export const ru: Record<TranslationKey, string> = {
   'settings.users': 'Пользователи',
   'settings.backup': 'Резервная копия',
   'settings.logs': 'Журналы',
-  'settings.all': 'Показать все',
+  'settings.groupPrinter': 'Принтер',
+  'settings.groupFeatures': 'Функции',
+  'settings.groupPlugins': 'Настройки плагинов',
 
   'about.what': 'OctoNext - современный интерфейс для OctoPrint, созданный для ежедневной печати с компьютера, планшета и телефона.',
   'about.scope': 'Он охватывает основное и не заменяет классический интерфейс, который остаётся доступен для настроек, плагинов и сложных задач.',

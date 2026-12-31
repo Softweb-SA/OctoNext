@@ -8,7 +8,7 @@ description = "Modern, responsive interface for OctoPrint with light and dark th
 readme = "README.md"
 license = "AGPL-3.0-only"
 license-files = ["LICENSE"]
-authors = [{ name = "SoftWeb Group" }]
+authors = [{ name = "Softweb Group" }]
 requires-python = ">=3.9,<4"
 dependencies = []
 dynamic = ["version"]

@@ -229,7 +229,9 @@ export const es: Record<TranslationKey, string> = {
   'settings.users': 'Usuarios',
   'settings.backup': 'Copia de seguridad',
   'settings.logs': 'Registros',
-  'settings.all': 'Mostrar todo',
+  'settings.groupPrinter': 'Impresora',
+  'settings.groupFeatures': 'Funciones',
+  'settings.groupPlugins': 'Ajustes de complementos',
 
   'about.what': 'OctoNext es una interfaz moderna para OctoPrint, pensada para imprimir a diario desde el ordenador, la tableta y el móvil.',
   'about.scope': 'Cubre lo esencial y no sustituye a la interfaz clásica, que sigue disponible para ajustes, complementos y tareas avanzadas.',

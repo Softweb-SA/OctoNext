@@ -227,7 +227,9 @@ export const en = {
   'settings.users': 'Users',
   'settings.backup': 'Backup',
   'settings.logs': 'Logs',
-  'settings.all': 'Show all',
+  'settings.groupPrinter': 'Printer',
+  'settings.groupFeatures': 'Features',
+  'settings.groupPlugins': 'Settings of plugins',
 
   'about.what': 'OctoNext is a modern interface for OctoPrint, made for everyday printing on computer, tablet and phone.',
   'about.scope': 'It covers the essentials and does not replace the classic interface, which stays available for settings, plugins and advanced work.',

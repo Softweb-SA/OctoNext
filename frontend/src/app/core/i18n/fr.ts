@@ -229,7 +229,9 @@ export const fr: Record<TranslationKey, string> = {
   'settings.users': 'Utilisateurs',
   'settings.backup': 'Sauvegarde',
   'settings.logs': 'Journaux',
-  'settings.all': 'Tout afficher',
+  'settings.groupPrinter': 'Imprimante',
+  'settings.groupFeatures': 'Fonctions',
+  'settings.groupPlugins': 'Paramètres des plugins',
 
   'about.what': 'OctoNext est une interface moderne pour OctoPrint, conçue pour l’impression au quotidien sur ordinateur, tablette et téléphone.',
   'about.scope': 'Elle couvre l’essentiel et ne remplace pas l’interface classique, qui reste disponible pour les réglages, les plugins et les usages avancés.',

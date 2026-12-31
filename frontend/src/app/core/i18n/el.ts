@@ -229,7 +229,9 @@ export const el: Record<TranslationKey, string> = {
   'settings.users': 'Χρήστες',
   'settings.backup': 'Αντίγραφα',
   'settings.logs': 'Αρχεία καταγραφής',
-  'settings.all': 'Εμφάνιση όλων',
+  'settings.groupPrinter': 'Εκτυπωτής',
+  'settings.groupFeatures': 'Λειτουργίες',
+  'settings.groupPlugins': 'Ρυθμίσεις προσθέτων',
 
   'about.what': 'Το OctoNext είναι μια μοντέρνα οθόνη για το OctoPrint, για την καθημερινή εκτύπωση σε υπολογιστή, tablet και κινητό.',
   'about.scope': 'Καλύπτει τα βασικά και δεν αντικαθιστά την κλασική οθόνη, που μένει διαθέσιμη για ρυθμίσεις, πρόσθετα και πιο σύνθετη χρήση.',
