@@ -219,7 +219,7 @@ export const el: Record<TranslationKey, string> = {
   'settings.saved': 'Αποθηκεύτηκε',
   'settings.startPageHint': 'Η διεύθυνση του εκτυπωτή ανοίγει το OctoNext. Αν δεν μπορέσει να ξεκινήσει, ανοίγει μόνη της η κλασική οθόνη.',
   'settings.more': 'Περισσότερες ρυθμίσεις του OctoPrint',
-  'settings.moreHint': 'Ανοίγουν στο σωστό σημείο της κλασικής οθόνης.',
+  'settings.moreHint': 'Ανοίγουν σε νέα καρτέλα, με την ίδια εμφάνιση.',
   'settings.noAccess': 'Ο λογαριασμός σου δεν μπορεί να αλλάξει ρυθμίσεις.',
   'settings.plugins': 'Πρόσθετα',
   'settings.printer': 'Προφίλ εκτυπωτή',

@@ -33,7 +33,7 @@ import { UpdatesCardComponent } from './updates-card.component';
             <p class="dim">{{ i18n.t('settings.moreHint') }}</p>
             <div class="links">
               @for (l of links; track l.label) {
-                <a class="btn" [href]="classic(l.tab)"><span class="material-symbols-rounded" aria-hidden="true">{{ l.icon }}</span>{{ i18n.t(l.label) }}</a>
+                <a class="btn" [href]="classic(l.tab)" target="_blank" rel="noopener noreferrer"><span class="material-symbols-rounded" aria-hidden="true">{{ l.icon }}</span>{{ i18n.t(l.label) }}</a>
               }
             </div>
           </article>

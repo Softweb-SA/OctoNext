@@ -219,7 +219,7 @@ export const ru: Record<TranslationKey, string> = {
   'settings.saved': 'Сохранено',
   'settings.startPageHint': 'Адрес принтера открывает OctoNext. Если он не запустится, классический интерфейс откроется сам.',
   'settings.more': 'Другие настройки OctoPrint',
-  'settings.moreHint': 'Они открываются в нужном месте классического интерфейса.',
+  'settings.moreHint': 'Открываются в новой вкладке в том же оформлении.',
   'settings.noAccess': 'Вашей учётной записи нельзя менять настройки.',
   'settings.plugins': 'Плагины',
   'settings.printer': 'Профиль принтера',

@@ -29,7 +29,7 @@ Works with OctoPrint 1.11 and 2.0 on Python 3.9 or newer. English, German, Greek
 - **Timelapse**: watch, download and delete videos, choose when pictures are taken.
 - **Terminal**: live log and G-code.
 - **Updates**: a message at the top when there is a new version, one button to install it.
-- **Settings**: camera, start page and updates; one click to the right place in the classic settings for the rest.
+- **Settings**: camera, start page and updates; all other settings of OctoPrint and its plugins open in the same look.
 - **Light and dark theme**: follows the system until you choose. The login page follows the system.
 - **Phones and tablets**: bottom navigation, large touch targets, full screen from the home screen.
 - **Keyboard**: `K` search, `C` camera, `3` 3D view, `D` dashboard, `M` control, `G` G-code viewer, `L` timelapse, `T` terminal, `S` settings, `?` help, `Esc` close. No key moves the printer.
@@ -46,7 +46,7 @@ You need OctoPrint 1.11 or newer and an administrator account. It takes about tw
 3. Paste this address into the field **... from URL** and click **Install**:
 
    ```
-   https://github.com/Softweb-SA/OctoNext/releases/download/0.9.3/octonext-0.9.3-py3-none-any.whl
+   https://github.com/Softweb-SA/OctoNext/releases/download/0.10.0/octonext-0.10.0-py3-none-any.whl
    ```
 
 4. When it is done, click **Restart now** and wait until OctoPrint is back.
@@ -149,7 +149,7 @@ Try changes against a local OctoPrint with its virtual printer, not against a ma
 ## Release
 
 1. Change `version.json`, run `node scripts/sync-version.js`, update `CHANGELOG.md`, commit.
-2. Tag with the plain version, without a "v" (`0.9.3`), and push the tag. OctoPrint puts the tag into the download URL.
+2. Tag with the plain version, without a "v" (`0.10.0`), and push the tag. OctoPrint puts the tag into the download URL.
 3. GitHub Actions tests, builds and publishes the release.
 
 ## About

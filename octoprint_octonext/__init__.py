@@ -61,7 +61,7 @@ class OctonextPlugin(
     # Assets of the classic interface
 
     def get_assets(self):
-        return {"js": ["classic.js"]}
+        return {"js": ["classic.js"], "css": ["classic.css"]}
 
     # Settings
 

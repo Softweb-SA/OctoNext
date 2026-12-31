@@ -1,0 +1,124 @@
+/* OctoPrint's settings dialog in the look of OctoNext. Only when it was opened from OctoNext: classic.js sets data-octonext. */
+html[data-octonext] {
+  color-scheme: dark;
+  --on-bg: linear-gradient(160deg, #07101b, #0d1a2b 55%, #122236);
+  --on-card: #14203a;
+  --on-panel: rgb(148 163 184 / 0.08);
+  --on-field: #0a1524;
+  --on-text: #e7eef7;
+  --on-dim: #9fb0c5;
+  --on-line: rgb(148 163 184 / 0.26);
+  --on-accent: #38e0ff;
+  --on-active: linear-gradient(120deg, rgb(56 224 255 / 0.2), rgb(167 139 250 / 0.2));
+  --on-bad: #fda4a4;
+  --on-good: #4ade80;
+  --on-warn: #fbbf24;
+}
+html[data-octonext='light'] {
+  color-scheme: light;
+  --on-bg: linear-gradient(160deg, #f4f7fb, #e8eef5 55%, #dde6ef);
+  --on-card: #fff;
+  --on-panel: rgb(71 85 105 / 0.06);
+  --on-field: #fff;
+  --on-text: #152630;
+  --on-dim: #4b5d70;
+  --on-line: rgb(71 85 105 / 0.26);
+  --on-accent: #0e7490;
+  --on-active: linear-gradient(120deg, rgb(8 145 178 / 0.18), rgb(124 58 237 / 0.16));
+  --on-bad: #b91c1c;
+  --on-good: #15803d;
+  --on-warn: #a14a07;
+}
+
+/* The page behind */
+html[data-octonext] body { background: var(--on-bg) fixed; color: var(--on-text); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+html[data-octonext] #navbar, html[data-octonext] body > .octoprint-container, html[data-octonext] .page-container { visibility: hidden; }
+html[data-octonext] #page-container-loading { background: var(--on-bg); color: var(--on-text); }
+html[data-octonext] .modal-scrollable { background: none; }
+html[data-octonext] .modal-backdrop, html[data-octonext] .modal-backdrop.in { background: #020810; opacity: 0.5; }
+
+/* The settings dialog fills the window */
+html[data-octonext] #settings_dialog { position: fixed; inset: 0; display: flex; flex-direction: column; box-sizing: border-box; width: auto; max-width: none; height: auto; margin: 0 !important; border: 0; border-radius: 0; background: var(--on-bg); box-shadow: none; }
+html[data-octonext] #settings_dialog[aria-hidden='true']:not(.in) { visibility: hidden; }
+html[data-octonext] #settings_dialog > .modal-header { display: flex; align-items: center; gap: 12px; padding: 14px 24px; }
+html[data-octonext] #settings_dialog > .modal-header h3 { flex: 1; margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+html[data-octonext] #settings_dialog > .modal-header .close { order: 3; float: none; margin: 0; font-size: 28px; }
+html[data-octonext] #settings_dialog > .modal-body { flex: 1; min-height: 0; max-height: none !important; height: auto !important; padding: 18px 24px; overflow: hidden; }
+html[data-octonext] #settings_dialog .full-sized-box, html[data-octonext] #settings_dialog .tabbable { height: 100%; margin: 0; }
+html[data-octonext] #settings_dialog .tabbable { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 20px; }
+html[data-octonext] #settings_dialog .tabbable::before, html[data-octonext] #settings_dialog .tabbable::after { content: none; }
+html[data-octonext] #settings_dialog_menu, html[data-octonext] #settings_dialog_content { float: none; box-sizing: border-box; width: auto; height: 100%; max-height: none !important; min-height: 0; margin: 0; overflow: auto; }
+html[data-octonext] #settings_dialog_content { padding: 22px 26px; border: 1px solid var(--on-line); border-radius: 18px; background: var(--on-card); }
+html[data-octonext] #settings_dialog_menu .nav-list { padding: 0 6px 0 0; }
+html[data-octonext] #settings_dialog_menu .nav-header { margin-top: 10px; color: var(--on-dim); font-size: 12px; letter-spacing: 0.02em; text-shadow: none; text-transform: none; }
+html[data-octonext] #settings_dialog_menu .nav-list > li > a { margin: 2px 0; padding: 9px 12px; border: 1px solid transparent; border-radius: 12px; color: var(--on-dim); font-size: 14px; text-shadow: none; }
+html[data-octonext] #settings_dialog_menu .nav-list > li > a:hover { background: var(--on-panel); color: var(--on-text); }
+html[data-octonext] #settings_dialog_menu .nav-list > .active > a, html[data-octonext] #settings_dialog_menu .nav-list > .active > a:hover { border-color: var(--on-accent); background: var(--on-active); color: var(--on-text); }
+
+/* Every dialog that opens from there */
+html[data-octonext] .modal { border: 1px solid var(--on-line); border-radius: 18px; background: var(--on-card); color: var(--on-text); }
+html[data-octonext] .modal-header { border-bottom: 1px solid var(--on-line); }
+html[data-octonext] .modal-footer { border-top: 1px solid var(--on-line); border-radius: 0 0 18px 18px; background: none; box-shadow: none; }
+html[data-octonext] .modal :is(h1, h2, h3, h4, h5, legend, label, dt, dd, th, td, strong) { color: inherit; }
+html[data-octonext] .modal legend, html[data-octonext] .modal hr { border-color: var(--on-line); }
+html[data-octonext] .modal :is(.help-block, .help-inline, .muted, .text-muted, small) { color: var(--on-dim); }
+html[data-octonext] .close { color: var(--on-text); opacity: 0.8; text-shadow: none; }
+html[data-octonext] .modal a:not(.btn) { color: var(--on-accent); text-decoration: none; }
+html[data-octonext] #settings_plugin_pluginmanager .settings_plugin_plugin_manager_plugins_actions a { color: var(--on-accent) !important; }
+html[data-octonext] #settings_plugin_pluginmanager .settings_plugin_plugin_manager_plugins_actions a.disabled { opacity: 0.4; }
+html[data-octonext] .modal :focus-visible { outline: 2px solid var(--on-accent); outline-offset: 2px; }
+
+/* Fields */
+html[data-octonext] .modal :is(input:not([type='checkbox'], [type='radio'], [type='file'], [type='color'], [type='range']), textarea, select, .uneditable-input) { box-sizing: border-box; height: auto; min-height: 36px; padding: 7px 10px; border: 1px solid var(--on-line); border-radius: 10px; background: var(--on-field); box-shadow: none; color: var(--on-text); }
+html[data-octonext] .modal :is(input, textarea)::placeholder { color: var(--on-dim); opacity: 1; }
+html[data-octonext] .modal :is(input, select, textarea):disabled { opacity: 0.6; }
+html[data-octonext] .modal :is(input[type='checkbox'], input[type='radio']) { accent-color: var(--on-accent); }
+html[data-octonext] .modal .add-on { box-sizing: border-box; height: auto; min-height: 36px; padding: 7px 10px; border: 1px solid var(--on-line); background: var(--on-panel); color: var(--on-dim); text-shadow: none; }
+html[data-octonext] .modal .input-append > :first-child:is(input, select, .uneditable-input) { border-radius: 10px 0 0 10px; }
+html[data-octonext] .modal .input-append > :last-child:is(.add-on, .btn), html[data-octonext] .modal .input-append > .btn-group:last-child > .btn { border-radius: 0 10px 10px 0; }
+html[data-octonext] .modal .input-prepend > :first-child { border-radius: 10px 0 0 10px; }
+html[data-octonext] .modal .input-prepend:not(.input-append) > :last-child { border-radius: 0 10px 10px 0; }
+
+/* Buttons */
+html[data-octonext] .modal .btn { min-height: 36px; box-sizing: border-box; padding: 7px 14px; border: 1px solid var(--on-line); border-radius: 10px; background: var(--on-panel); box-shadow: none; color: var(--on-text); text-shadow: none; }
+html[data-octonext] .modal :is(.btn-mini, .btn-small) { min-height: 28px; padding: 3px 9px; }
+html[data-octonext] .modal .btn:hover:not(.disabled, [disabled]) { border-color: var(--on-accent); }
+html[data-octonext] .modal :is(.btn-primary, .btn.active) { border-color: var(--on-accent); background: var(--on-active); }
+html[data-octonext] .modal .btn-danger { border-color: var(--on-bad); color: var(--on-bad); }
+html[data-octonext] .modal .caret { border-top-color: currentColor; }
+
+/* Lists, tables, boxes */
+html[data-octonext] .modal .table { background: none; }
+html[data-octonext] .modal .table :is(th, td) { border-color: var(--on-line); background: none; }
+html[data-octonext] .modal .table-striped tbody > tr:nth-child(odd) > :is(td, th) { background: var(--on-panel); }
+html[data-octonext] .modal .table-hover tbody > tr:hover > :is(td, th) { background: var(--on-active); }
+html[data-octonext] .modal :is(.well, .accordion-group, .entry, .scroll-y, .progress) { border-color: var(--on-line); background: var(--on-panel); box-shadow: none; }
+html[data-octonext] .modal .accordion-inner { border-color: var(--on-line); }
+html[data-octonext] .modal :is(pre, code) { border-color: var(--on-line); background: var(--on-field); color: var(--on-text); }
+html[data-octonext] .modal .alert { border: 1px solid var(--on-warn); border-radius: 12px; background: var(--on-panel); color: var(--on-text); text-shadow: none; }
+html[data-octonext] .modal :is(.alert-error, .alert-danger) { border-color: var(--on-bad); }
+html[data-octonext] .modal .alert-success { border-color: var(--on-good); }
+html[data-octonext] .modal .alert-info { border-color: var(--on-accent); }
+html[data-octonext] .modal .text-error { color: var(--on-bad); }
+html[data-octonext] .modal .text-success { color: var(--on-good); }
+html[data-octonext] .modal .text-warning { color: var(--on-warn); }
+html[data-octonext] .modal .text-info { color: var(--on-accent); }
+html[data-octonext] .dropdown-menu { border: 1px solid var(--on-line); border-radius: 12px; background: var(--on-card); }
+html[data-octonext] .dropdown-menu > li > a { color: var(--on-text); }
+html[data-octonext] .dropdown-menu > li > a:hover { background: var(--on-active); color: var(--on-text); }
+html[data-octonext] .modal .nav-tabs, html[data-octonext] .modal .nav-tabs > li > a { border-color: var(--on-line); }
+html[data-octonext] .modal .nav-tabs > li > a:hover { background: var(--on-panel); }
+html[data-octonext] .modal .nav-tabs > .active > a { border-bottom-color: transparent; background: var(--on-active); color: var(--on-text); }
+html[data-octonext] .modal :is(.nav-pills, .nav-list) > .active > a { background: var(--on-active); color: var(--on-text); }
+html[data-octonext] .modal .pagination ul > li > :is(a, span) { border-color: var(--on-line); background: none; color: var(--on-text); }
+html[data-octonext] .modal .pagination ul > .active > :is(a, span) { background: var(--on-active); }
+
+@media (max-width: 900px) {
+  html[data-octonext] #settings_dialog > .modal-header { padding: 10px 14px; }
+  html[data-octonext] #settings_dialog > .modal-body { padding: 12px 14px; overflow: auto; }
+  html[data-octonext] #settings_dialog .full-sized-box, html[data-octonext] #settings_dialog .tabbable { height: auto; }
+  html[data-octonext] #settings_dialog .tabbable { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  html[data-octonext] #settings_dialog_menu { height: auto; max-height: 30vh !important; border: 1px solid var(--on-line); border-radius: 12px; padding: 6px; }
+  html[data-octonext] #settings_dialog_content { height: auto; padding: 16px; }
+  html[data-octonext] #settings_dialog > .modal-footer :is(.aboutlink, .systeminfolink, .reverseproxylink) { display: none; }
+}

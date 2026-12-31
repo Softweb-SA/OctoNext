@@ -217,7 +217,7 @@ export const en = {
   'settings.saved': 'Saved',
   'settings.startPageHint': 'The address of your printer opens OctoNext. If it cannot start, the classic interface opens by itself.',
   'settings.more': 'More settings of OctoPrint',
-  'settings.moreHint': 'These open at the right place in the classic interface.',
+  'settings.moreHint': 'They open in a new tab, in the same look.',
   'settings.noAccess': 'Your account may not change settings.',
   'settings.plugins': 'Plugins',
   'settings.printer': 'Printer profile',

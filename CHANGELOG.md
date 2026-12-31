@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.0
+
+- All settings of OctoPrint and its plugins in the look of OctoNext, light or dark. They open from the settings page in a new tab, and closing them leads back.
+
 ## 0.9.3
 
 - `C` opens the camera page, and the menu shows the key like for the other pages. On the dashboard a click on the picture still makes it large.

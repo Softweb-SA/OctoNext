@@ -219,7 +219,7 @@ export const de: Record<TranslationKey, string> = {
   'settings.saved': 'Gespeichert',
   'settings.startPageHint': 'Die Adresse des Druckers öffnet OctoNext. Startet es nicht, öffnet sich die klassische Oberfläche von selbst.',
   'settings.more': 'Weitere Einstellungen von OctoPrint',
-  'settings.moreHint': 'Sie öffnen sich an der richtigen Stelle der klassischen Oberfläche.',
+  'settings.moreHint': 'Sie öffnen sich in einem neuen Tab, im gleichen Design.',
   'settings.noAccess': 'Dieses Konto darf keine Einstellungen ändern.',
   'settings.plugins': 'Plugins',
   'settings.printer': 'Druckerprofil',
