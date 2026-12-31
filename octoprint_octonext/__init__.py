@@ -6,6 +6,7 @@ import flask
 import octoprint.plugin
 from octoprint.access.permissions import Permissions
 from octoprint.printer import PrinterCallback
+from octoprint.server.util import has_permissions
 
 from ._version import __version__
 from .layers import LayerIndex
@@ -101,6 +102,13 @@ class OctonextPlugin(
             return not _is_off(value)
         # The setup wizard only exists in the classic interface.
         return self._settings.get_boolean(["default"]) and not self._settings.global_get_boolean(["server", "firstRun"])
+
+    def get_ui_permissions(self):
+        permissions = super().get_ui_permissions()
+        # Right after OctoPrint starts, its first check does not know a remembered login yet, the next one does.
+        # Between the two it would open the classic interface instead, so the first check happens here.
+        has_permissions(*permissions)
+        return permissions
 
     def on_ui_render(self, now, request, render_kwargs):
         # OctoPrint caches this page for all users. Never put anything about the current user in it.

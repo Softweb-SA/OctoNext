@@ -23,6 +23,8 @@ def load_plugin():
     printer.PrinterCallback = object
     modules = {
         "octoprint.printer": printer,
+        "octoprint.server": types.ModuleType("octoprint.server"),
+        "octoprint.server.util": mock.MagicMock(),
         "flask": mock.MagicMock(),
         "octoprint": octoprint,
         "octoprint.plugin": plugin,

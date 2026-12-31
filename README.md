@@ -46,7 +46,7 @@ You need OctoPrint 1.11 or newer and an administrator account. It takes about tw
 3. Paste this address into the field **... from URL** and click **Install**:
 
    ```
-   https://github.com/Softweb-SA/OctoNext/releases/download/0.9.1/octonext-0.9.1-py3-none-any.whl
+   https://github.com/Softweb-SA/OctoNext/releases/download/0.9.2/octonext-0.9.2-py3-none-any.whl
    ```
 
 4. When it is done, click **Restart now** and wait until OctoPrint is back.
@@ -149,7 +149,7 @@ Try changes against a local OctoPrint with its virtual printer, not against a ma
 ## Release
 
 1. Change `version.json`, run `node scripts/sync-version.js`, update `CHANGELOG.md`, commit.
-2. Tag with the plain version, without a "v" (`0.9.1`), and push the tag. OctoPrint puts the tag into the download URL.
+2. Tag with the plain version, without a "v" (`0.9.2`), and push the tag. OctoPrint puts the tag into the download URL.
 3. GitHub Actions tests, builds and publishes the release.
 
 ## About

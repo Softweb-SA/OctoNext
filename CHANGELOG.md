@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.2
+
+- Fixed: right after OctoPrint started, for example after an update, the first page could be the classic interface instead of OctoNext.
+
 ## 0.9.1
 
 - After an update the page waits until OctoPrint is completely ready, instead of showing its waiting page.
