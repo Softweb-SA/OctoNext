@@ -32,6 +32,26 @@ jobs:
       - run: python -m unittest discover -s tests
       - run: python -m pip install build==1.6.1 setuptools==84.2.1
       - run: ./scripts/build.sh
+      - name: Release notes from the changelog
+        run: |
+          url="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/octonext-$GITHUB_REF_NAME-py3-none-any.whl"
+          {
+            echo "## Changes"
+            awk -v h="## $GITHUB_REF_NAME" '$0==h{f=1;next} /^## /{f=0} f' CHANGELOG.md
+            echo "## Install"
+            echo
+            echo "In OctoPrint: **Settings > Plugin Manager > Get More**, paste this address into **... from URL** and click **Install**. Then restart OctoPrint."
+            printf '\n```\n%s\n```\n\n' "$url"
+            echo "Already installed? OctoNext shows a message with the button **Install**."
+            echo
+            echo "Full instructions: https://github.com/$GITHUB_REPOSITORY#install"
+          } > notes.md
+          grep -q '^- ' notes.md
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: notes
+          path: notes.md
+          if-no-files-found: error
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dist
@@ -49,6 +69,9 @@ jobs:
         with:
           name: dist
           path: dist/
-      - run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: notes
+      - run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --notes-file notes.md
         env:
           GH_TOKEN: ${{ github.token }}

@@ -124,11 +124,11 @@ export class ApiService {
     return this.http.post('/plugin/softwareupdate/update', { targets: [id] });
   }
 
-  /** Whether OctoPrint answers. A refusal is an answer; 5xx comes from the proxy or from a server that is still starting. */
+  /** Whether OctoPrint answers. A refusal is an answer; 404 comes from its waiting page during startup, 5xx from a proxy. */
   isUp(): Observable<boolean> {
     return this.http.get('/api/version').pipe(
       map(() => true),
-      catchError((e: HttpErrorResponse) => of(e.status > 0 && e.status < 500))
+      catchError((e: HttpErrorResponse) => of(e.status === 401 || e.status === 403))
     );
   }
 

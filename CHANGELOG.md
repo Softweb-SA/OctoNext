@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.1
+
+- After an update the page waits until OctoPrint is completely ready, instead of showing its waiting page.
+
 ## 0.9.0
 
 - Updates inside OctoNext: a message at the top when there is a new version of OctoNext, OctoPrint or another plugin, with one button to install it. Administrators only, never during a print.
